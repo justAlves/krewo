@@ -1,0 +1,14 @@
+model GameEngine {
+  id        String   @id @default(cuid())
+
+  slug      String   @unique
+  name      String
+  icon      String
+
+  users UserEngine[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("game_engine")
+}

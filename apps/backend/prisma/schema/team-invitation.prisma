@@ -1,0 +1,33 @@
+model TeamInvitation {
+  id String @id @default(cuid())
+
+  teamId String
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  inviterId String?
+  inviter User? @relation(fields: [inviterId], references: [id], onDelete: SetNull)
+
+  type TeamInvitationType
+  status TeamInvitationStatus
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([teamId, userId, type, status])
+  @@map("team_invitation")
+}
+
+enum TeamInvitationType {
+  INVITE
+  REQUEST
+}
+
+enum TeamInvitationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}

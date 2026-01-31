@@ -1,0 +1,12 @@
+model UserEngine {
+  userId    String
+  gameEngineId    String
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameEngine      GameEngine     @relation(fields: [gameEngineId], references: [id], onDelete: Cascade)
+
+  assignedAt DateTime @default(now())
+
+  @@id([userId, gameEngineId])
+  @@map("user_engine")
+}

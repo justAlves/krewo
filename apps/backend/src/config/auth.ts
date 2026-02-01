@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { username } from "better-auth/plugins";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma";
 import Elysia from "elysia";
@@ -22,6 +23,7 @@ const auth = betterAuth({
       maxAge: 5 * 60,
     },
   },
+  plugins: [username()],
 });
 
 const betterAuthModule = new Elysia({ name: "better-auth" })
